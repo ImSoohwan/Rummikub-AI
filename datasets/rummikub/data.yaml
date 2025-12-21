@@ -1,0 +1,7 @@
+path: D:\Projects\rummikub\datasets\rummikub
+
+train: images/train
+val: images/val
+
+names:
+  0: tile
