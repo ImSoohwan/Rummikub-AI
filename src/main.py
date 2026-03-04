@@ -22,6 +22,11 @@ def single_frame_ai():
     tiles_area = results_to_tiles(results)
     tiles = area_to_tile(tiles_area, frame)
 
+    for tile in tiles:
+        tile.info()
+        tile.show_img()
+        cv2.waitKey(0)
+
     cv2.waitKey(0)
 
 

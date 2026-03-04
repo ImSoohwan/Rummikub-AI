@@ -23,9 +23,12 @@ class Tile:
         self.tile_img = tile_img
         self.board_img = board_img
 
-        self.is_mine = self.is_in_board()
+        self.is_mine = self.is_mine()
         # self.color = self.classify_color()
         # self.number = self.classify_number()
+
+    def info(self):
+        print(f"Tile Info: x1={self.x1}, y1={self.y1}, x2={self.x2}, y2={self.y2}, is_mine={self.is_mine}")
 
     def get_width(self):
         return self.x2 - self.x1
@@ -34,19 +37,25 @@ class Tile:
         return self.y2 - self.y1
     
     def show_img(self):
-        cv2.imshow("detected_tile", self.img)
+        cv2.imshow("detected_tile", self.tile_img)
 
-    def is_in_board(self):
+    def is_mine(self):
         board_h, board_w = self.board_img.shape[:2]
         board_boundary = board_h * 0.8
 
-        if self.y2 > board_boundary: return False
-        else: return True
+        if self.y2 > board_boundary: return True
+        else: return False
     
     def classify_color(self):
         return None
     def classify_number(self):
         return None
+
+
+
+
+
+
 
 def area_to_tile(tiles_area, frame):
     '''
